@@ -18,12 +18,48 @@ import {
   ExternalLink,
   ChevronRight,
   Sparkles,
-  Copy
+  Copy,
+  XCircle,
+  CheckCircle2,
+  Info
 } from "lucide-react";
 import { format } from "date-fns";
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from "recharts";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { Input } from "@/components/ui/input";
+
+function EmptyState({ 
+  icon: Icon, 
+  title, 
+  description, 
+  action 
+}: { 
+  icon: any; 
+  title: string; 
+  description: string; 
+  action?: { label: string; onClick: () => void } 
+}) {
+  return (
+    <Card className="border-2 border-dashed border-border bg-muted/5">
+      <CardContent className="flex flex-col items-center justify-center py-12 text-center">
+        <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+          <Icon className="h-6 w-6 text-primary" />
+        </div>
+        <h3 className="text-lg font-semibold">{title}</h3>
+        <p className="text-sm text-muted-foreground max-w-xs mt-1 mb-6">
+          {description}
+        </p>
+        {action && (
+          <Button onClick={action.onClick} className="gap-2">
+            <RefreshCw className="h-4 w-4" />
+            {action.label}
+          </Button>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
 
 export default function ScanDetails() {
   const { id } = useParams();
