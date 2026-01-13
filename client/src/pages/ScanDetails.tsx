@@ -85,8 +85,14 @@ export default function ScanDetails() {
             </div>
             <h1 className="text-2xl md:text-3xl font-display font-bold flex items-center gap-3">
               <Globe className="h-8 w-8 text-primary" />
-              <a href={scan.url} target="_blank" rel="noreferrer" className="hover:underline flex items-center gap-2">
-                {new URL(scan.url).hostname}
+              <a href={scan.url.startsWith('http') ? scan.url : `https://${scan.url}`} target="_blank" rel="noreferrer" className="hover:underline flex items-center gap-2">
+                {(() => {
+                  try {
+                    return new URL(scan.url.startsWith('http') ? scan.url : `https://${scan.url}`).hostname;
+                  } catch (e) {
+                    return scan.url;
+                  }
+                })()}
                 <ExternalLink className="h-5 w-5 text-muted-foreground" />
               </a>
             </h1>

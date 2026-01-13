@@ -116,10 +116,10 @@ async function processScan(scanId: number, url: string) {
   try {
     await storage.updateScan(scanId, { status: "crawling" });
 
+    const targetUrl = url.startsWith('http') ? url : `https://${url}`;
+
     // 1. Fetch HTML
-    // Note: In real prod, use a headless browser service or proper proxy.
-    // Here we use axios/cheerio which works for static sites.
-    const { data } = await axios.get(url, { 
+    const { data } = await axios.get(targetUrl, { 
       timeout: 10000,
       headers: { 'User-Agent': 'Mozilla/5.0 (compatible; WebsiteIntelligenceBot/1.0)' }
     });
